@@ -118,7 +118,7 @@ that declares a `[vendor]` table also gets its Python runtime vendored into the 
 ## Develop
 
 ```bash
-just all   # fmt, lint, typecheck, test
+just all   # fmt-check, lint, typecheck, test
 ```
 
 Tooling: `uv` (deps/build), `ruff` (format+lint), `ty` (typecheck), `pytest`. Zero
