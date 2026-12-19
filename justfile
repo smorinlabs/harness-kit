@@ -4,16 +4,16 @@ fmt:
     uv run ruff format .
 
 fmt-check:
-    uv run ruff format --check .
+    uv run --locked ruff format --check .
 
 lint:
-    uv run ruff check .
+    uv run --locked ruff check .
 
 typecheck:
-    uv run ty check
+    uv run --locked ty check
 
 test:
-    uv run pytest
+    uv run --locked pytest
 
 all: fmt-check lint typecheck test
 
@@ -23,6 +23,7 @@ all: fmt-check lint typecheck test
 ci-local *args:
     #!/usr/bin/env bash
     set -euo pipefail
+    export UV_LOCKED=1
     dry_run=0
     for arg in "$@"; do
         case "$arg" in
